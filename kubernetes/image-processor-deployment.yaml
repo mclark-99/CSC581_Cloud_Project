@@ -12,9 +12,19 @@ spec:
       labels:
         app: kubepix-image-processor
     spec:
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
       containers:
         - name: image-processor
-          image: mclark99/kubepix-image-processor:v1
+          image: mclark99/kubepix-image-processor:v2
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3002
+          volumeMounts:
+            - name: image-storage
+              mountPath: /app/images
+      volumes:
+        - name: image-storage
+          persistentVolumeClaim:
+            claimName: kubepix-pvc
