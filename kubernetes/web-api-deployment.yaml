@@ -14,8 +14,8 @@ spec:
     spec:
       containers:
         - name: web-api
-          image: kubepix-web-api:latest
-          imagePullPolicy: Never
+          image: mclark99/kubepix-web-api:v1
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000
           env:

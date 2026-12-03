@@ -14,8 +14,8 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: kubepix-frontend:latest
-          imagePullPolicy: Never
+          image: mclark99/kubepix-frontend:v1
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80
       

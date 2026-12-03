@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: image-processor
-          image: kubepix-image-processor:latest
-          imagePullPolicy: Never
+          image: mclark99/kubepix-image-processor:v1
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3002
