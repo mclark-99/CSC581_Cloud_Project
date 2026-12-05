@@ -21,6 +21,26 @@ spec:
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3002
+          livenessProbe:
+            tcpSocket:
+              port: 3002
+            initialDelaySeconds: 10
+            periodSeconds: 10
+
+          readinessProbe:
+            httpGet:
+              path: /images
+              port: 3002
+            initialDelaySeconds: 5
+            periodSeconds: 5
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
           volumeMounts:
             - name: image-storage
               mountPath: /app/images
