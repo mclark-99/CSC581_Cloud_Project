@@ -63,6 +63,65 @@ try {
 }
 });
 
+app.get("/images", async (req, res) => {
+    try {
+        const processorURL = process.env.IMAGE_PROCESSOR_URL
+            || "http://localhost:3002/process";
+
+        const response = await fetch(
+            new URL("/images", processorURL)
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to retrieve images.");
+        }
+
+        const images = await response.json();
+
+        res.json(images);
+
+    } catch (error) {
+        console.error("Gallery request failed:", error);
+
+        res.status(500).json({
+            error: "Unable to retrieve saved images."
+        });
+    }
+});
+
+app.get("/images/:filename", async (req, res) => {
+    try {
+        const filename = req.params.filename;
+
+        const processorURL = process.env.IMAGE_PROCESSOR_URL
+            || "http://localhost:3002/process";
+
+        const response = await fetch(
+            new URL(`/images/${encodeURIComponent(filename)}`, processorURL)
+        );
+
+        if (!response.ok) {
+            return res.status(response.status).json({
+                error: "unable to retrieve image."
+            });
+        }
+
+        const image = Buffer.from(
+            await response.arrayBuffer()
+        );
+
+        res.set("Content-Type", "image/jpeg");
+        res.send(image);
+
+    } catch (error) {
+        console.error("Image retrieval failed:", error);
+
+        res.status(500).json({
+            error: "Unable to retrieve image."
+        });
+    }
+});
+
 app.use((err, req, res, next) => {
     res.status(400).json({
         error: err.message

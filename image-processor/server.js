@@ -42,6 +42,56 @@ app.post("/process", async (req, res) => {
     }
 });
 
+app.get("/images", async (req, res) => {
+    try {
+        const files = await fs.readdir("/app/images");
+
+        const images = files.filter(file => 
+            file.endsWith(".jpg")
+        );
+
+        res.json(images);
+
+    } catch (error) {
+        console.error("Unable to retrieve images:", error);
+
+        res.status(500).json({
+            error: "unable to retrieve saved images."
+        });
+    }
+});
+
+app.get("/images/:filename", async (req, res) => {
+    try {
+        const filename = req.params.filename;
+
+        if (!/^[a-f0-9-]{36}\.jpg$/i.test(filename)) {
+            return res.status(400).json({
+                error: "invalid filename."
+            });
+        }
+
+        const filePath = path.join("/app/images", filename);
+        const image = await fs.readFile(filePath);
+
+        res.set("Content-Type", "image/jpeg");
+        res.send(image);
+
+    } catch (error) {
+        if (error.code === "ENOENT") {
+            return res.status(404).json({
+                error: "Image not found."
+            });
+        }
+
+        console.error("Unable to retrieve image.", error);
+
+        res.status(500).json({
+            error: "Unable to retrieve image."
+        });
+    }
+});
+
 app.listen(PORT, "0.0.0.0", () => {
     console.log(`Image Processor running on port ${PORT}`);
 });
