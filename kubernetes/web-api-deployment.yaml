@@ -21,3 +21,14 @@ spec:
           env:
             - name: IMAGE_PROCESSOR_URL
               value: "http://kubepix-image-processor:3002/process"
+          livenessProbe:
+            tcpSocket:
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /images
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 5
